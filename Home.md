@@ -1,16 +1,16 @@
-**# Elementary Schools in Santa Clara County as Clusters**
+# **Elementary Schools in Santa Clara County as Clusters**
 
 
-**# Introduction**
+## **Introduction**
 
-**## Problem**
+## **Problem**
 Compare schools based on various characteristics such as performance, gender, economic criteria, ethnicity of students and cluster similar schools together.
 Interest
 Grouping schools with similar characteristics will help in understanding the influencing criteria. This will help in identifying similar schools in a different neighborhood which may be an easier commute or may have more affordable housing or may be in a community of choice for any reason.
 
-**## Data Acquisition and Cleaning**
+## **Data Acquisition and Cleaning**
 
-**### Data Sources**
+### **Data Sources**
 California Department of Education website has links to statewide public school data as research files that are downloadable as “Research Files”
 [Schools Data](https://caaspp.cde.ca.gov/sb2018/ResearchFileListCAA#accurate-results)
 Here we filtered our selection to Santa Clara county and Year 2018 and downloaded the school performance file. File downloaded as “sb_ca2018_all_43_csv_v3.csv”
