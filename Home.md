@@ -83,7 +83,7 @@ The resulting clusters are summarized as follows:
 The school names and locations are now merged with the school cluster data and put on a folium map (Fig 3)
 
  
-	Fig 3: Cluster visualization of schools based on 24 features
+Fig 3: Cluster visualization of schools based on 24 features
 ## **Conclusions**
 
 Factors that influence clustering most seem to be Mean Scale Score, Ethnicity, English Proficiency, Economic status which may all be inter-related.
@@ -96,5 +96,4 @@ Many different directions that can be pursued from here. Some of them are discus
 1. Add Parent education levels as features and do the exercise again
 1. Overlay commute distances for various schools within a selected cluster from a certain point
 1. Analyse schools within each cluster with median home prices for the zipcode and find attractive neighborhoods.
-
 
