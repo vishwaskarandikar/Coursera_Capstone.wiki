@@ -17,7 +17,7 @@ Here we filtered our selection to Santa Clara county and Year 2018 and downloade
 
 There is an entity file(csv) available for all schools which has the County, District, and School entity names and codes for all entities existing in the administration year selected. This file can be used as lookup to the performance data file. File downloaded as “sb_ca2018entities.csv”
 
-**### Data Processing**
+### **Data Processing**
 **A. Entities File**
 Entities file has data for Counties, Districts and Schools. It has the names and codes of all these entities and their zip-codes for state-wide public schools. 
 
@@ -32,7 +32,7 @@ Fig 1: Entities file with sample data
 School Name can be used to get location data i.e. Latitude, Longitude. Foursquare did not have this data unfortunately so I used google maps Geocoding API to get the required location data. 
 The location data was merged with the entities data. This formed the basis of mapping visualizations later after clustering.
 
-**## Schools Performance Data**
+## **Schools Performance Data**
 **B. Schools Data file**
 
 The data file contains 2018 test score and stats for each test and rows for each test, school, Grade and student subgroup. These are explained below.
@@ -52,23 +52,23 @@ Filtered data to limit to Grade 5 and Math test to reduce the data size and get 
 Dropped Columns that are not needed i.e. County Code (which is 43 always), Test Year(2018), Test type(B), Total tested at entity level(which is a summary), Total tested with score(summary),CAASSP reported enrollment
 This resulted in a dataset with 9106 rows and 12 columns.
 
-**B.2 Approach**
+**B.1 Approach**
 
 Target is to get one row for each school with features(columns) as Students Tested, Mean Score and Percentages above and below Passing grades, with counts of students per Subgroup by Gender, Economic Status, Ethnicity, Immigration Status, English Fluency level. Want to measure the impact of these numbers on total score, so did not need scores per Subgroup, only the count of students.
 Other sub-groups that breakdown ethnicity further into economic status, as well as Parents education levels, disability status were dropped from analysis at this time to understand impact of selected features. These could be added back if the cluster definition is not clear enough later.
 
-**B.3 Data Normalization**
+**B.2 Data Normalization**
 
 In order to equalize the impact of magnitude differences between various features, the following normalization techniques were used.
 a. Mean Scale Score: Normalized using Min-Max feature scaling
 b. All Subgroup counts were expressed as percentage of Students tested
 In addition, the SK Learning StandardScaler was applied to normalize as per best practice before K-Means Clustering
 
-**B.4 K-Means Clustering**
+**B.3 K-Means Clustering**
 
 K-Means clustering was applied with 6 Clusters (after trying from 2-8 clusters) with 24 features and for 265 Schools. We have so far worked with data which has only school codes and have not identified school names, districts, zip codes etc. Wanted to add these at the end as I had a hypothesis that I had formed (being a resident of this area).
 
-**B.5 Exploring Clusters**
+**B.4 Exploring Clusters**
 
 The resulting clusters are summarized as follows:
 **Cluster 0(Red):** Moderate score, English learners, economically disadvantaged, Hispanic majority
@@ -78,18 +78,18 @@ The resulting clusters are summarized as follows:
 **Cluster 4(Green):** Highest performance, well-off, Asian majority, Crowded
 **Cluster 5(Orange):** Moderate score, low female population, moderate economically disadvantaged, Hispanic/White majority. Likely rural
 
-**## B.6 Cluster visualization**
+### **Cluster visualization**
 
 The school names and locations are now merged with the school cluster data and put on a folium map (Fig 3)
 
  
 	Fig 3: Cluster visualization of schools based on 24 features
-**## Conclusions**
+## **Conclusions**
 
 Factors that influence clustering most seem to be Mean Scale Score, Ethnicity, English Proficiency, Economic status which may all be inter-related.
 Gender, Immigration status don’t seem to be influencers with this dataset.
 
-## Future directions
+## **Future directions**
 Many different directions that can be pursued from here. Some of them are discussed below:
 1. Take ELA scores and compare the clusters with Math clusters
 1. Filter on different grades and compare clusters
